@@ -244,27 +244,23 @@ function TodayAgenda({ sessions, weekNumber, phase, totalWeeks, calEvents }: {
           )
         }
 
-        // Calendar meeting card — neutral rounded bubble, same layout as workout
+        // Calendar meeting card — smaller, neutral, visually secondary to workout cards
         const uItem = item as Extract<TimelineItem, { kind: 'user' }>
         const { calEv } = uItem
         const dur = calEvDuration(calEv.startDT, calEv.endDT)
         return (
-          <View key={i} style={{ backgroundColor: '#1E1E22', borderWidth: 1, borderColor: '#2E2E35', borderRadius: 14, padding: 14, marginBottom: 8 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
-              {/* Left: title */}
+          <View key={i} style={{ backgroundColor: '#181820', borderWidth: 1, borderColor: '#252530', borderRadius: 9, paddingHorizontal: 10, paddingVertical: 8, marginBottom: 6, marginHorizontal: 4 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <View style={{ flex: 1 }}>
-                {/* Spacer to align title with workout card title (below emoji row) */}
-                <View style={{ height: 27, marginBottom: 6 }} />
-                <Text style={{ fontFamily: 'SpaceGrotesk-SemiBold', fontSize: 16, color: '#FAFAFA', lineHeight: 21 }}>
+                <Text style={{ fontFamily: 'SpaceGrotesk-SemiBold', fontSize: 13, color: '#A0A0A8', lineHeight: 17 }} numberOfLines={1}>
                   {calEv.title}
                 </Text>
               </View>
-              {/* Right: time (top) + duration (below) — same position as workout cards */}
-              <View style={{ alignItems: 'flex-end', minWidth: 52 }}>
-                <Text style={{ fontFamily: 'SplineSansMono-Regular', fontSize: 10, color: '#7A7A7E' }} numberOfLines={1}>
+              <View style={{ alignItems: 'flex-end' }}>
+                <Text style={{ fontFamily: 'SplineSansMono-Regular', fontSize: 9, color: '#5A5A62' }} numberOfLines={1}>
                   {fmtTime(calEv.startDT)}
                 </Text>
-                <Text style={{ fontFamily: 'SplineSansMono-Regular', fontSize: 10, color: '#7A7A7E', marginTop: 3 }}>
+                <Text style={{ fontFamily: 'SplineSansMono-Regular', fontSize: 9, color: '#5A5A62', marginTop: 2 }}>
                   {dur}
                 </Text>
               </View>
